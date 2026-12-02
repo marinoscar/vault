@@ -1,5 +1,17 @@
 # @marinoscar/vault-api
 
+## 0.1.0-next.8
+
+### Minor Changes
+
+- 7e0f39e: Add the credential broker slice (issue #246, ADR-0006): `ALL /api/broker/v1/:secretId/:upstreamHost/*` forwards a request with a stored key added server-side (HTTPS only, exact allowed origins, every resolved address checked, connection pinned, no redirects, size and time caps, no-echo scan), `POST/GET/DELETE /api/broker/tokens` and `POST /api/broker/tokens/:id/revoke` manage `vbk_` tokens, and `PATCH /api/secrets/:id/broker-access` is the owner's opt-in. A host calls `installBrokerRawBody(fastify)` once before the application initialises. Audited as `broker.forward`; Agent activity shows `broker_forward`.
+
+### Patch Changes
+
+- 354c3e3: Widen the @marinoscar/platform-\* peer range to next.42 (personal access token delete, responsive tokens page).
+
+  The supported range is now `>=0.1.0-next.36 <=0.1.0-next.42`, in the peers of `vault-api` and `vault-web` and in `SUPPORTED_PLATFORM_RANGE` (#249). `next.41` carries no change of its own; `next.42` adds `DELETE /api/pat/:id/permanent` (delete a revoked or expired personal access token) and a tokens page with separate Revoke and Delete actions that renders cards on phones, with no migration. Vault's own apps run on `next.42`.
+
 ## 0.1.0-next.7
 
 ### Minor Changes

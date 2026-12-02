@@ -1,5 +1,18 @@
 # @marinoscar/vault-db
 
+## 0.1.0-next.8
+
+### Minor Changes
+
+- dccdf9f: Add `secrets.assistant_reveal` (boolean, default false) and `secrets.assistant_reveal_changed_at`: the owner's per-secret opt-in that lets an MCP client holding `vault:mcp_reveal` read the secret's field values (issue #244). Migration `20261128032220_add_secret_assistant_reveal`.
+- 7e0f39e: Add the credential broker data (issue #246, ADR-0006): `secrets.broker_access`, `broker_origins`, `broker_injection`, `broker_field` and `broker_access_changed_at` (the owner's per-secret opt-in to use the key through the broker, never to read it) and the `broker_tokens` table (hashed `vbk_` tokens with an optional secret restriction, expiry, last use and revocation). Migration `20261128140804_add_credential_broker`.
+
+### Patch Changes
+
+- 354c3e3: Widen the @marinoscar/platform-\* peer range to next.42 (personal access token delete, responsive tokens page).
+
+  The supported range is now `>=0.1.0-next.36 <=0.1.0-next.42`, in the peers of `vault-api` and `vault-web` and in `SUPPORTED_PLATFORM_RANGE` (#249). `next.41` carries no change of its own; `next.42` adds `DELETE /api/pat/:id/permanent` (delete a revoked or expired personal access token) and a tokens page with separate Revoke and Delete actions that renders cards on phones, with no migration. Vault's own apps run on `next.42`.
+
 ## 0.1.0-next.7
 
 ## 0.1.0-next.6
