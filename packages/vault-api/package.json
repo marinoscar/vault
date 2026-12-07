@@ -96,8 +96,8 @@
     "@zip.js/zip.js": "2.23.0"
   },
   "peerDependencies": {
-    "@marinoscar/platform-api": ">=0.1.0-next.36 <=0.1.0-next.44",
-    "@marinoscar/platform-contract": ">=0.1.0-next.36 <=0.1.0-next.44",
+    "@marinoscar/platform-api": ">=0.1.0-next.36 <=0.1.0-next.45",
+    "@marinoscar/platform-contract": ">=0.1.0-next.36 <=0.1.0-next.45",
     "@marinoscar/vault-contract": ">=0.0.0-0 || >=0.1.0-0",
     "@nestjs/common": "^11.1.12",
     "@nestjs/core": "^11.1.12",
@@ -113,8 +113,8 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@marinoscar/platform-api": "0.1.0-next.44",
-    "@marinoscar/platform-contract": "0.1.0-next.44",
+    "@marinoscar/platform-api": "0.1.0-next.45",
+    "@marinoscar/platform-contract": "0.1.0-next.45",
     "@marinoscar/vault-contract": "0.1.0-next.9",
     "@nestjs/testing": "^11.1.12",
     "@types/jest": "^29.x",
