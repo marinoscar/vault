@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-next.42",
+  "version": "0.1.0-next.44",
   "identity": {
     "cliName": "vault",
     "envPrefix": "VAULT_",
@@ -15,7 +15,7 @@
         "infra/compose/dev.compose.yml": "5c289ee8d21b816550c677b3dc35de37c7a8a7033bbd3a2b0c7c2b477825d07c",
         "infra/compose/devdb.compose.yml": "3eb626711e6a4cd68178fe09ed8449c10c9c862782f1797891ad2a61bf9f6441",
         "infra/compose/prod.compose.yml": "027ca7b6c38af5c056a465d849af205528f78a3c2ebc6a57b7a8534877125e6a",
-        "infra/compose/vps.compose.yml": "61699c8772b3360c4a4d390fbbbf68e2d31ed2e94de2ee8015554d914cb9c08c",
+        "infra/compose/vps.compose.yml": "5580baca69837ee44cf2007520dee093feaaf300126c9f1d856d57972f5666b6",
         "infra/compose/worker.compose.yml": "65648efc7e2e2b9ccd88e81818a2c9d8d97ddfcc96a935fe64ffab2547e8e6a3",
         "infra/compose/worker.build.compose.yml": "8675ce8b0dfb5e8de057d9fed224bea918abfebf6c856d8c643156baf28c27d8",
         "infra/compose/test.compose.yml": "fcb0b205235be875f57c62bb14f8325cc66c37eebbe89b2d7f59a18f32852a8c",
@@ -38,7 +38,7 @@
     },
     "env": {
       "files": {
-        "infra/compose/.env.example": "d393893ddc061f10c62054c77b675be5dadd3d839f0577a91572a8a52b0075ca",
+        "infra/compose/.env.example": "aa6f1cafae1149f0abc19628f67f00912245fb258b605b80ee48a4059d580297",
         "infra/compose/.env.worker.example": "e811af6cdf72fcfdc0d0816ca1cbc06af8d17ec52fbb73567ac94d8bb3dfd3c9"
       }
     },

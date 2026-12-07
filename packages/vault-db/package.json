@@ -56,7 +56,7 @@
     "prisma": "^7.8.0"
   },
   "devDependencies": {
-    "@marinoscar/platform-db": "0.1.0-next.42",
+    "@marinoscar/platform-db": "0.1.0-next.44",
     "@types/node": "^22.20.1",
     "prisma": "^7.8.0",
     "typescript": "^5.x",
