@@ -608,6 +608,7 @@ describe('Vault RBAC matrix (platform identity guards over the full app)', () =>
         'TelemetryStackController',
         'TelemetryDashboardController',
         'DatabaseBackupController',
+        'SoftwareUpdateController',
         'ExportsController',
         'UserDataController',
         'FactoryResetController',
