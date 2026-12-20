@@ -90,6 +90,7 @@ const TAG_GROUPS: AppOpenApiTagGroup[] = [
       { name: 'Jobs', description: 'The background job queue: list, inspect, retry and cancel jobs.' },
       { name: 'Worker Nodes', description: 'The worker-node fleet: enrolment, claims, heartbeats and job results.' },
       { name: 'Database Backup', description: 'Database backups and restore: schedule, runs, downloads and the guarded restore.' },
+      { name: 'Software Update', description: 'Update the deployed application through the host update runner (`/api/admin/software-update`): status, check for updates, start, follow and cancel a run. One update at a time (`409 SOFTWARE_UPDATE_ACTIVE`).' },
       { name: 'Telemetry', description: 'The telemetry store connection, dashboards and the query explorer.' },
       { name: 'Onboarding', description: 'First-run onboarding steps for the caller and the administrator activation metrics.' },
     ],

@@ -9,6 +9,8 @@ import settingsPermissionsSource from '../../../../../node_modules/@marinoscar/p
 import usersPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/identity/users/users.permissions.js?raw';
 import allowlistPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/identity/allowlist/allowlist.permissions.js?raw';
 import dbBackupPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/db-backup/db-backup.permissions.js?raw';
+// #257: the software-update slice's permissions (Admin only).
+import softwareUpdatePermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/software-update/software-update.permissions.js?raw';
 import notificationsPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/notifications/notifications.permissions.js?raw';
 import userDataPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/user-data/user-data.permissions.js?raw';
 import aiPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/ai/ai.permissions.js?raw';
@@ -36,6 +38,7 @@ export const API_PERMISSIONS = new Set([
   ...declaredIds(allowlistPermissionsSource),
   ...declaredIds(notificationsPermissionsSource),
   ...declaredIds(dbBackupPermissionsSource),
+  ...declaredIds(softwareUpdatePermissionsSource),
   ...declaredIds(aiPermissionsSource),
   ...declaredIds(telemetryPermissionsSource),
   ...declaredIds(storageConfigPermissionsSource),

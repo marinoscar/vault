@@ -75,6 +75,8 @@ const AiModelsPage = lazy(() => import('@marinoscar/platform-web/ai/ui/models-pa
 const AiUsagePage = lazy(() => import('@marinoscar/platform-web/ai/ui/usage-page'));
 const BackupSettingsPage = lazy(() => import('@marinoscar/vault-web/backups/ui').then((m) => ({ default: m.BackupSettingsPage })));
 const DbBackupSettingsPage = lazy(() => import('./pages/admin/DbBackupSettingsPage'));
+// #257: the packaged software update page (the default export of the slice's `ui` entry).
+const SoftwareUpdatePage = lazy(() => import('@marinoscar/platform-web/software-update/ui'));
 // Packaged pages, read through the platform host (platform/platformHost.tsx).
 const DoctorPage = lazy(() =>
   import('@marinoscar/platform-web/doctor/ui').then((m) => ({ default: m.DoctorPage })),
@@ -336,6 +338,13 @@ function AppRoutes() {
               <Route
                 path="/admin/settings/db-backup"
                 element={<RequirePermission permission="db_backup:read" fallback={TO_HOME}><DbBackupSettingsPage /></RequirePermission>}
+              />
+              {/* #257. The software update page: `software_update:read`, the string the platform's
+                  software update controller enforces for its reads. Starting, checking and cancelling need
+                  software_update:write; the page disables those controls, the route gate is reachability. */}
+              <Route
+                path="/admin/settings/software-update"
+                element={<RequirePermission permission="software_update:read" fallback={TO_HOME}><SoftwareUpdatePage /></RequirePermission>}
               />
               {/* E9.3 (#91). The Setup guide: `system_settings:read`, the string the platform adds the admin
                   block of GET /api/onboarding for. The factory reset: `system:factory_reset`, the string its
