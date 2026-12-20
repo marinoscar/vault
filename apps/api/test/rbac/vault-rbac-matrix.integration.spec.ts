@@ -117,6 +117,9 @@ const ROLE_PERMISSIONS: Record<Role, readonly string[]> = {
     'db_backup:read',
     'db_backup:write',
     'db_backup:restore',
+    // #257: the software-update slice (system scope, admin only)
+    'software_update:read',
+    'software_update:write',
     // E9.3: the user-data slice's system permissions (Admin only).
     'system:factory_reset',
     'orgs:offboard',
@@ -162,6 +165,8 @@ const SYSTEM_PERMISSIONS = new Set([
   'db_backup:read',
   'db_backup:write',
   'db_backup:restore',
+  'software_update:read',
+  'software_update:write',
   'system:factory_reset',
   'orgs:offboard',
   'oauth_clients:read',
@@ -422,6 +427,15 @@ const ROUTES: readonly Route[] = [
   ['POST', `/api/admin/db-backup/runs/${ID}/restore`, 'db_backup:restore'],
   ['POST', `/api/admin/db-backup/runs/${ID}/rollback`, 'db_backup:restore'],
   ['DELETE', `/api/admin/db-backup/runs/${ID}`, 'db_backup:write'],
+  // Software update (#257): system scope, admin only
+  ['GET', '/api/admin/software-update', 'software_update:read'],
+  ['GET', '/api/admin/software-update/form', 'software_update:read'],
+  ['POST', '/api/admin/software-update/check', 'software_update:write'],
+  ['POST', '/api/admin/software-update/runs', 'software_update:write'],
+  ['GET', '/api/admin/software-update/runs', 'software_update:read'],
+  ['GET', `/api/admin/software-update/runs/${ID}`, 'software_update:read'],
+  ['GET', `/api/admin/software-update/runs/${ID}/events`, 'software_update:read'],
+  ['POST', `/api/admin/software-update/runs/${ID}/cancel`, 'software_update:write'],
   // Exports (E9.3): any signed-in user reaches the routes; the SERVICE checks each source's permission
   ['GET', '/api/exports/sources', null],
   ['POST', '/api/exports', null],
