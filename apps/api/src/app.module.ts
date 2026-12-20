@@ -35,6 +35,7 @@ import { exportsModule } from './platform/exports/exports.config';
 import { userDataModule } from './platform/user-data/user-data.config';
 import { onboardingModule } from './platform/onboarding/onboarding.config';
 import { dbBackupModule } from './platform/db-backup/db-backup.config';
+import { softwareUpdateModule } from './platform/software-update/software-update.config';
 import { vaultApiModule } from './platform/vault-api/vault-api.config';
 import { telemetryModule } from './platform/telemetry/telemetry.config';
 import { VaultMetricsModule } from './common/otel/vault-metrics.service';
@@ -123,6 +124,12 @@ import configuration from './config/configuration';
     // `--enable-row-security` AND `PGOPTIONS=-c app.rls_bypass=on`.
     // `DB_BACKUP_SCHEDULE_ENABLED=false` turns the scheduler off in this process.
     dbBackupModule,
+    // Software update (#257): `/api/admin/software-update/*` (`software_update:read|write`, admin
+    // only) and the server-only jobs `software_update.prepare` / `software_update.reconcile`. Hands a
+    // signed request to the host runner (`vault deploy runner`) through the update spool; "Back up
+    // first" starts a db-backup run. Inert ("not configured") without `UPDATE_SPOOL_DIR` and
+    // `UPDATE_RUNNER_SECRET`, which only the VPS overlay sets.
+    softwareUpdateModule,
     // The Vault domain (issue #103, E12.2): secrets, secret types, attachments, the export zip,
     // media, card extraction, the card-expiry reminders and the selective password-protected backups
     // (`vault.backup.run`, `vault.user_backup.run`), from `@marinoscar/vault-api` behind its ports.
