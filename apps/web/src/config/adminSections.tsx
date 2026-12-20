@@ -22,6 +22,7 @@
 
 import type { SettingsSectionDef } from '@marinoscar/platform-web/settings/ui';
 import { dbBackupAdminSections } from '@marinoscar/platform-web/db-backup/ui';
+import { softwareUpdateAdminSections } from '@marinoscar/platform-web/software-update/ui';
 import { doctorSettingsPage } from '@marinoscar/platform-web/doctor/ui';
 import { identityAdminSections } from '@marinoscar/platform-web/identity/ui';
 // Telemetry (E9.2, #90): the platform's three Observability cards, declared by the package (data
@@ -179,6 +180,11 @@ export const ADMIN_SECTIONS: SettingsSectionDef[] = [
         description:
           'Whole-database disaster recovery: scheduled pg_dump backups of everything, and restoring the entire database. Not the encrypted secret backups.',
       },
+      // #257, APPENDED last in Operations. The packaged `Software update` card as data:
+      // `/admin/settings/software-update`, `software_update:read` (the platform
+      // SoftwareUpdateController `GET /api/admin/software-update`); checking, starting and
+      // cancelling an update need software_update:write, gated inside the page.
+      ...softwareUpdateAdminSections.operations,
     ],
   },
   {
