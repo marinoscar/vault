@@ -229,11 +229,21 @@ The domain groups (`auth`, `secrets`, `versions`, `types`, `health`, `sync`, `ba
 | `vault config` | Shows the stored server URL and a masked token hint |
 | `vault api <method> <path>` | Calls any API endpoint (`--data`, `--query`, `--raw`) |
 | `vault init` | Creates `infra/compose/.env` for a fresh checkout |
-| `vault deploy ...` | `doctor`, `install`, `update`, `status`, `about`, `list`, `certs`, `uninstall` for a VPS deployment |
+| `vault deploy ...` | `doctor`, `install`, `update`, `status`, `about`, `list`, `certs`, `uninstall`, `runner` for a VPS deployment |
 | `vault node ...` | Runs this machine as a worker node for the job queue |
 | `vault` (no arguments, in a terminal) | The platform's terminal UI |
 
 Their full reference is the platform CLI's `--help` and README (`node_modules/@marinoscar/platform-cli/README.md`).
+
+### Updating from the admin UI
+
+Since [#257](https://github.com/marinoscar/vault/issues/257) an administrator can update a VPS deployment from **Console → Operations → Software update** (`/admin/settings/software-update`, `software_update:read`; checking, starting and cancelling need `software_update:write`), or with an admin personal access token on `/api/admin/software-update`. The API never runs the update itself: it records a run and drops a signed request into the deployment's `update-spool/` directory. A host runner, started by a systemd `.path` unit, verifies the request and runs the same engine as `vault deploy update`, writing progress the page reads back.
+
+1. **Install the runner.** `vault deploy install` and `vault deploy update` install or refresh it (the built-in `update-runner` step). They write `UPDATE_RUNNER_SECRET` into `.env`, and the VPS overlay (`infra/compose/vps.compose.yml`) mounts the spool into the `api` container as `UPDATE_SPOOL_DIR`. Without root or passwordless sudo the step is skipped and prints the command to run: `sudo env "PATH=$PATH" vault deploy runner install --root <deployment directory>`. Pass `--skip-update-runner` to leave it out.
+2. **Check it.** `vault deploy runner status` shows whether the units are installed and the latest runs. The page shows the same state; when the runner is missing it shows the install command. A local or development stack has no spool, so the page reports the feature as not configured.
+3. **Back up first.** The update wizard's "Back up first" option starts a whole-database backup through the db-backup slice (the same runner as Console → Operations → Database Backup) and hands the update to the host only after that backup succeeds. It needs object storage configured for database backups.
+
+`vault deploy runner uninstall` removes the units (`vault deploy uninstall` does too). Design and protocol: EnterpriseAppBase `docs/specs/software-update.md`; operator procedures: EnterpriseAppBase `docs/runbooks/software-update.md`.
 
 ---
 
