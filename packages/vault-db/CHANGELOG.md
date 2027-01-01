@@ -1,5 +1,17 @@
 # @marinoscar/vault-db
 
+## 0.1.0-next.11
+
+### Patch Changes
+
+- f17578a: Widen the @marinoscar/platform-\* peer range to next.47.
+
+  The supported range is now `>=0.1.0-next.36 <=0.1.0-next.47`, in the peers of `vault-api` and `vault-web` and in `SUPPORTED_PLATFORM_RANGE` (#257). `next.46` lets `deploy install` recover from a host-port clash; `next.47` adds an opt-in WebAssembly switch to the default Content Security Policy. No migration. Vault's own apps run on `next.47` and mount the software-update slice.
+
+- c730822: Widen the @marinoscar/platform-\* peer range to next.48.
+
+  The supported range is now `>=0.1.0-next.36 <=0.1.0-next.48`, in the peers of `vault-api` and `vault-web` and in `SUPPORTED_PLATFORM_RANGE` (#259). `next.48` checks a release version as soon as it is given, in the deploy CLI and on the Software update page. No migration.
+
 ## 0.1.0-next.10
 
 ### Patch Changes
