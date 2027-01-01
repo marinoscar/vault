@@ -126,6 +126,8 @@ describe('settings routes', () => {
     ['/admin/settings/broadcasts', '/api/admin/broadcasts', ['broadcasts:read']],
     // E9.1: the packaged Database Backup page (whole-database backup and restore).
     ['/admin/settings/db-backup', '/api/admin/db-backup/config', ['db_backup:read']],
+    // #257: the packaged Software update page.
+    ['/admin/settings/software-update', '/api/admin/software-update', ['software_update:read']],
     ['/settings/notifications', '/api/notifications/events', ['user_settings:read']],
     // E8.2: the packaged AI page (the AI card; reachable while AI is off).
     ['/admin/settings/ai', '/api/admin/ai/config', ['ai_config:read']],

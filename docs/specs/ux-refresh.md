@@ -121,6 +121,7 @@ Generate favicon, PWA and app-bar marks from `media/app_logo.png` and `media/fav
 | General | UI Settings, Feature Flags tabs | `system_settings:read` / `:write` (`system-settings.controller.ts`) | "Advanced (JSON)" is dropped unless E10.2 records a need |
 | Doctor, Jobs, Telemetry | new | the platform controllers' permissions | Appear as their slices land (E5, E9) |
 | Email, Web Push, Broadcasts | new | `system_settings:read`, `push:read`, `broadcasts:read` (the platform email and notifications controllers) | E7.2; see the as-built table below |
+| Software update | new (#257) | `software_update:read` (platform `SoftwareUpdateController` `GET /api/admin/software-update`); check, start and cancel `software_update:write` | The packaged `SoftwareUpdatePage` of `@marinoscar/platform-web/software-update/ui`, appended last in Operations; [Updating from the admin UI](../../apps/cli/README.md#updating-from-the-admin-ui) |
 
 ### User cards (`USER_SETTINGS_SECTIONS`)
 

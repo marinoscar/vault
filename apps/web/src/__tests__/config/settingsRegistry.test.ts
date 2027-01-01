@@ -29,6 +29,8 @@ import settingsPermissionsSource from '../../../../../node_modules/@marinoscar/p
 import usersPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/identity/users/users.permissions.js?raw';
 import allowlistPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/identity/allowlist/allowlist.permissions.js?raw';
 import dbBackupPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/db-backup/db-backup.permissions.js?raw';
+// #257: the platform software-update slice's permissions (Admin only).
+import softwareUpdatePermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/software-update/software-update.permissions.js?raw';
 import notificationsPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/notifications/notifications.permissions.js?raw';
 import userDataPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/user-data/user-data.permissions.js?raw';
 import aiPermissionsSource from '../../../../../node_modules/@marinoscar/platform-api/dist/ai/ai.permissions.js?raw';
@@ -65,6 +67,7 @@ const API_PERMISSIONS = new Set([
   ...declaredIds(allowlistPermissionsSource),
   ...declaredIds(notificationsPermissionsSource),
   ...declaredIds(dbBackupPermissionsSource),
+  ...declaredIds(softwareUpdatePermissionsSource),
   ...declaredIds(aiPermissionsSource),
   ...declaredIds(telemetryPermissionsSource),
   ...declaredIds(storageConfigPermissionsSource),
@@ -119,6 +122,8 @@ const CONTROLLER_MIRROR: Record<string, string | undefined> = {
   '/settings/notifications': 'user_settings:read',
   // E9.1, the platform db-backup slice: DatabaseBackupController GET /api/admin/db-backup/config (db_backup:read)
   '/admin/settings/db-backup': 'db_backup:read',
+  // #257, the platform software-update slice: SoftwareUpdateController GET /api/admin/software-update (software_update:read)
+  '/admin/settings/software-update': 'software_update:read',
   // ai-admin.controller GET /api/admin/ai/models (ai_config:read)
   '/admin/settings/ai/models': 'ai_config:read',
   // ai-usage-admin.controller GET /api/admin/ai/usage (ai_config:read)
@@ -152,7 +157,7 @@ const CONTROLLER_MIRROR: Record<string, string | undefined> = {
  * Admin cards whose permission is held ONLY by the Admin system role, which also holds every permission of the
  * Console hub gate: they are reachable through it without being named in it.
  */
-const ADMIN_ONLY_CARD_PERMISSIONS = new Set(['system:factory_reset', 'oauth_clients:read']);
+const ADMIN_ONLY_CARD_PERMISSIONS = new Set(['system:factory_reset', 'oauth_clients:read', 'software_update:read']);
 
 /**
  * Cards that sit BENEATH another card's route rather than directly under the
@@ -342,7 +347,7 @@ describe('the OAuth cards (E14.2, #174)', () => {
 });
 
 describe('the registries as a whole', () => {
-  it('lists the cards in append order (E10.3, then E7.2, E8.2, E6.1 Storage, E9.1 to E9.3)', () => {
+  it('lists the cards in append order (E10.3, then E7.2, E8.2, E6.1 Storage, E9.1 to E9.3, #257 Software update)', () => {
     expect(ADMIN_CARDS.map((card) => card.title)).toEqual([
       'General',
       'Users & Allowlist',
@@ -357,6 +362,7 @@ describe('the registries as a whole', () => {
       'Doctor',
       'About',
       'Database Backup',
+      'Software update',
       'Email',
       'Web Push',
       'Broadcasts',

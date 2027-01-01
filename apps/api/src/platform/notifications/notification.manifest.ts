@@ -29,6 +29,7 @@ import {
   registerPlatformNotificationChannels,
 } from '@marinoscar/platform-api/notifications';
 import { configureEmailRendering, registerPlatformEmailTemplates } from '@marinoscar/platform-api/email';
+import { SOFTWARE_UPDATE_NOTIFICATIONS } from '@marinoscar/platform-api/software-update';
 
 // The SMTP, SES and VAPID credential purposes must be registered before the
 // credential store is used; importing the manifest is idempotent.
@@ -60,5 +61,7 @@ if (!registered) {
     ...EXPORTS_NOTIFICATIONS,
     // E9.1: the whole-database backup events (appended, the preferences matrix order is stable).
     ...DB_BACKUP_NOTIFICATIONS,
+    // #257: the software-update slice's two browser events (appended, same reason).
+    ...SOFTWARE_UPDATE_NOTIFICATIONS,
   ]);
 }

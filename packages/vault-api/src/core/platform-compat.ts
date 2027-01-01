@@ -14,7 +14,7 @@ export const PLATFORM_API_PACKAGE = '@marinoscar/platform-api';
  *
  * @stability experimental
  */
-export const SUPPORTED_PLATFORM_RANGE = '>=0.1.0-next.36 <=0.1.0-next.45';
+export const SUPPORTED_PLATFORM_RANGE = '>=0.1.0-next.36 <=0.1.0-next.47';
 
 interface ParsedVersion {
   core: [number, number, number];

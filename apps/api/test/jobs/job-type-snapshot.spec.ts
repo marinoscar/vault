@@ -61,6 +61,10 @@ const PINNED_JOB_TYPES = [
   'db.backup.sweep',
   'db.restore.run',
   'db.restore.old-db-drop',
+  // software-update slice (`SoftwareUpdateModule.forRoot`, #257): the hand-off to the host runner and the
+  // reconcile cron's job, both server-only
+  'software_update.prepare',
+  'software_update.reconcile',
   // exports slice (`ExportsModule.forRoot`, E9.3): the file build and the expiry sweep, both server-only
   'export.run',
   'export.purge',
